@@ -79,18 +79,18 @@ export const HERO_METRICS = [
     targetSection: '#work',
   },
   {
-    id: 'captain',
-    value: '1st Place',
-    label: 'Ustoz AI & Debates',
-    detail: 'Best Team Captain (Ustoz AI) · Financopedia & RBIS Best Debater',
-    targetSection: '#work',
+    id: 'swimming',
+    value: '6 Years',
+    label: 'Competitive Swimming',
+    detail: 'Team Captain & Multi-Medalist · Gulistan Youth Sports Complex',
+    targetSection: '#dossier',
   },
   {
     id: 'olympiad',
     value: '90+',
     label: 'Chess Olympiad Players',
-    detail: 'Co-Founder, OpenBoard Chess 2 · plus 6 Years Competitive Swimmer',
-    targetSection: '#dossier',
+    detail: 'Co-Founder & Organizer · National OpenBoard Chess Tournament 2',
+    targetSection: '#work',
   },
 ]
 
