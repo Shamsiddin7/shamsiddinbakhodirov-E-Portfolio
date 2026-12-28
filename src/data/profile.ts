@@ -60,7 +60,7 @@ export const PROFILE = {
   cvPath: './Shamsiddin_Bakhodirov_CV.pdf',
   portraitPath: './portrait.jpg',
   heroBio:
-    "I'm a high school student from Uzbekistan focused on front-end engineering, applied AI, and competitive debate. I build clean interfaces and mentor younger students in tech, with a strong interest in work where engineering craft meets clear strategy.",
+    "I'm a high school student from Uzbekistan focused on front-end engineering and applied AI, eager to explore the human connection to technology. I build clean web interfaces and study how well-crafted software shapes the way people think and work.",
 }
 
 export const HERO_METRICS = [
