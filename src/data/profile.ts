@@ -700,6 +700,7 @@ export const TECH_STACK = [
 ]
 
 export const ACADEMIC_INTERESTS = [
+  'Human Connection to Technology',
   'Applied Artificial Intelligence',
   'Front-End Software Architecture',
   'System Analytics',
