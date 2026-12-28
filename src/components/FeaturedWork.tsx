@@ -3,17 +3,13 @@ import { motion } from 'framer-motion'
 import {
   ArrowUpRight,
   Briefcase,
-  Building2,
   Code2,
   ExternalLink,
-  Flame,
   Github,
   Image as ImageIcon,
   ShieldCheck,
   Sparkles,
   Trophy,
-  Users,
-  UtensilsCrossed,
 } from 'lucide-react'
 import {
   CaseStudy,
@@ -40,103 +36,32 @@ const ACCENT_MAP: Record<CaseStudy['accent'], string> = {
     'bg-amber-500/10 text-amber-800 border-amber-500/30 dark:text-amber-300 dark:border-amber-400/25',
 }
 
-const RepoVisualPreview: React.FC<{ theme: RepoShowcase['visualTheme'] }> = ({
-  theme,
-}) => {
-  if (theme === 'burger') {
-    return (
-      <div className="relative h-36 w-full overflow-hidden rounded-xl border border-paper-200 bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-rose-500/10 p-3.5 dark:border-obsidian-700/80 dark:from-amber-500/15 dark:via-obsidian-800 dark:to-orange-950/30">
-        <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 dark:text-neutral-400">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-rose-400/80" />
-            <span className="h-2 w-2 rounded-full bg-amber-400/80" />
-            <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-          </span>
-          <span>burger_js · interactive</span>
-        </div>
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
-              <UtensilsCrossed className="h-3 w-3" />
-              Live Order Engine
-            </div>
-            <div className="flex gap-1.5 pt-1">
-              <span className="rounded bg-white/80 px-2 py-1 font-mono text-[10px] text-neutral-700 shadow-sm dark:bg-obsidian-900/90 dark:text-neutral-300">
-                +2 Burger
-              </span>
-              <span className="rounded bg-amber-500 px-2 py-1 font-mono text-[10px] font-semibold text-white">
-                640 kcal
-              </span>
-            </div>
-          </div>
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-500/30 bg-white/70 dark:bg-obsidian-900/80">
-            <Flame className="h-5 w-5 text-amber-500" />
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (theme === 'clerksy') {
-    return (
-      <div className="relative h-36 w-full overflow-hidden rounded-xl border border-paper-200 bg-gradient-to-br from-emerald-800/15 via-green-700/10 to-teal-600/10 p-3.5 dark:border-obsidian-700/80 dark:from-emerald-900/35 dark:via-obsidian-800 dark:to-teal-950/30">
-        <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 dark:text-neutral-400">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-rose-400/80" />
-            <span className="h-2 w-2 rounded-full bg-amber-400/80" />
-            <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-          </span>
-          <span>clerksy · hr landing</span>
-        </div>
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:text-emerald-300">
-              <Building2 className="h-3 w-3" />
-              People Ops UI
-            </div>
-            <div className="flex gap-1.5 pt-1">
-              <span className="rounded bg-white/80 px-2 py-1 font-mono text-[10px] text-neutral-700 shadow-sm dark:bg-obsidian-900/90 dark:text-neutral-300">
-                Responsive
-              </span>
-              <span className="rounded bg-emerald-600 px-2 py-1 font-mono text-[10px] font-semibold text-white">
-                JS Interactive
-              </span>
-            </div>
-          </div>
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-white/70 dark:bg-obsidian-900/80">
-            <Building2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-          </div>
-        </div>
-      </div>
-    )
-  }
-
+const RepoVisualPreview: React.FC<{ repo: RepoShowcase }> = ({ repo }) => {
   return (
-    <div className="relative h-36 w-full overflow-hidden rounded-xl border border-paper-200 bg-gradient-to-br from-teal-600/15 via-cyan-600/10 to-rose-500/10 p-3.5 dark:border-obsidian-700/80 dark:from-teal-900/35 dark:via-obsidian-800 dark:to-rose-950/30">
-      <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 dark:text-neutral-400">
+    <a
+      href={repo.demoUrl}
+      target="_blank"
+      rel="noreferrer"
+      className="group/shot block overflow-hidden rounded-xl border border-paper-200 bg-paper-50 transition-colors hover:border-sky-500/50 dark:border-obsidian-700/80 dark:bg-obsidian-950 dark:hover:border-sky-400/50"
+    >
+      <div className="flex items-center justify-between border-b border-paper-200 bg-paper-100/90 px-3 py-1.5 text-[10px] font-mono text-neutral-500 dark:border-obsidian-800 dark:bg-obsidian-900 dark:text-neutral-400">
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-rose-400/80" />
           <span className="h-2 w-2 rounded-full bg-amber-400/80" />
           <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
         </span>
-        <span>myteam · multi-page</span>
+        <span className="truncate pl-2">{repo.previewDomain}</span>
       </div>
-      <div className="mt-4 grid grid-cols-3 gap-2">
-        {['Home', 'About', 'Contact'].map((page, idx) => (
-          <div
-            key={page}
-            className={`rounded-lg border p-2 text-[10px] font-medium ${
-              idx === 0
-                ? 'border-teal-400/40 bg-teal-500/20 text-teal-900 dark:text-teal-200'
-                : 'border-paper-300/60 bg-white/60 text-neutral-600 dark:border-obsidian-700 dark:bg-obsidian-900/70 dark:text-neutral-400'
-            }`}
-          >
-            <Users className="mb-1.5 h-3.5 w-3.5" />
-            {page}
-          </div>
-        ))}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-obsidian-950">
+        <img
+          src={repo.previewImage}
+          alt={`${repo.name} live website preview`}
+          loading="lazy"
+          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover/shot:scale-[1.04]"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover/shot:opacity-10" />
       </div>
-    </div>
+    </a>
   )
 }
 
@@ -344,7 +269,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
               <SpotlightCard className="h-full p-5">
                 <div className="flex h-full flex-col justify-between gap-4">
                   <div>
-                    <RepoVisualPreview theme={repo.visualTheme} />
+                    <RepoVisualPreview repo={repo} />
                     <div className="mt-4 flex items-center justify-between gap-2">
                       <h4 className="text-base font-bold text-neutral-950 dark:text-white">
                         {repo.name}

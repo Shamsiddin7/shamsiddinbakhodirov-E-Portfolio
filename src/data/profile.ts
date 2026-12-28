@@ -32,7 +32,8 @@ export interface RepoShowcase {
   demoUrl: string
   repoUrl: string
   year: string
-  visualTheme: 'burger' | 'clerksy' | 'myteam'
+  previewImage: string
+  previewDomain: string
 }
 
 export type DossierCategory =
@@ -268,7 +269,8 @@ export const REPO_SHOWCASE: RepoShowcase[] = [
     demoUrl: 'https://shamsiddin7.github.io/Burger_Js/',
     repoUrl: 'https://github.com/Shamsiddin7/Burger_Js',
     year: '2025',
-    visualTheme: 'burger',
+    previewImage: './previews/burger-js.png',
+    previewDomain: 'shamsiddin7.github.io/Burger_Js',
   },
   {
     id: 'clerksy',
@@ -280,7 +282,8 @@ export const REPO_SHOWCASE: RepoShowcase[] = [
     demoUrl: 'https://shamsiddin7.github.io/clerksy/',
     repoUrl: 'https://github.com/Shamsiddin7/clerksy',
     year: '2026',
-    visualTheme: 'clerksy',
+    previewImage: './previews/clerksy.png',
+    previewDomain: 'shamsiddin7.github.io/clerksy',
   },
   {
     id: 'myteam',
@@ -292,7 +295,8 @@ export const REPO_SHOWCASE: RepoShowcase[] = [
     demoUrl: 'https://shamsiddin7.github.io/MyTeam/',
     repoUrl: 'https://github.com/Shamsiddin7/MyTeam',
     year: '2026',
-    visualTheme: 'myteam',
+    previewImage: './previews/myteam.png',
+    previewDomain: 'shamsiddin7.github.io/MyTeam',
   },
 ]
 
