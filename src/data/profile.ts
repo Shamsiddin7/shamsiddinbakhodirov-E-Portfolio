@@ -13,7 +13,7 @@ export interface CaseStudy {
   tags: string[]
   liveUrl?: string
   liveLabel?: string
-  accent: 'sky' | 'emerald' | 'amber'
+  accent: 'sky' | 'violet' | 'emerald' | 'amber'
 }
 
 export interface RepoShowcase {
@@ -86,10 +86,10 @@ export const HERO_METRICS = [
     targetSection: '#dossier',
   },
   {
-    id: 'olympiad',
-    value: '90+',
-    label: 'Chess Olympiad Players',
-    detail: 'Co-Founder & Organizer · National OpenBoard Chess Tournament 2',
+    id: 'smarter',
+    value: 'CIS Sales',
+    label: 'Remote Sales & CRM · SMARTER',
+    detail: '6 months · High-volume CIS outreach, CRM pipelines & consistent KPIs',
     targetSection: '#work',
   },
 ]
@@ -126,6 +126,34 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
     liveUrl: 'https://itliveacademy.uz/',
     liveLabel: 'Visit Live Website',
     accent: 'sky',
+  },
+  {
+    id: 'smarter-outsourcing',
+    badge: 'Commercial & CRM Operations',
+    period: 'Dec 2025 – May 2026 · 6 Months',
+    title: 'SMARTER Outsourcing Contact Center',
+    subtitle: 'Remote CIS-Region Sales, Lead Conversion & CRM Pipeline Execution',
+    summary:
+      'Operated in a fast-paced remote contact center serving the CIS region—handling high-volume inbound and outbound sales calls, managing CRM pipelines, and consistently meeting or exceeding monthly KPI targets.',
+    role: 'Remote Sales & Customer Support Representative (Part-Time)',
+    metrics: [
+      { label: 'Tenure', value: '6 Months' },
+      { label: 'Market Scope', value: 'CIS Region' },
+      { label: 'Performance', value: 'KPI Target+' },
+    ],
+    context:
+      'Balancing full high school coursework alongside a commercial remote sales role across the CIS market required disciplined time management, persuasive communication, and strict CRM accountability.',
+    execution: [
+      'Conducted high-volume inbound and outbound calls across the CIS region, pitching products and converting prospective leads into closed sales.',
+      'Maintained structured customer profiles, follow-up queues, and end-to-end sales pipelines inside CRM software.',
+      'Resolved client inquiries and built customer rapport through clear communication and tailored product recommendations.',
+    ],
+    impact: [
+      'Consistently met or exceeded monthly sales and support KPI targets across a 182-day tenure.',
+      'Built practical commercial resilience, pipeline discipline, and cross-border client communication skills rare at the high school level.',
+    ],
+    tags: ['CRM Pipelines', 'B2C Sales', 'CIS Market', 'KPI Execution', 'Client Support'],
+    accent: 'violet',
   },
   {
     id: 'ustoz-ai',

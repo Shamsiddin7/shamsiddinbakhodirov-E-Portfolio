@@ -2,6 +2,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import {
   ArrowUpRight,
+  Briefcase,
   Code2,
   ExternalLink,
   Film,
@@ -27,6 +28,8 @@ interface FeaturedWorkProps {
 
 const ACCENT_MAP: Record<CaseStudy['accent'], string> = {
   sky: 'bg-sky-500/10 text-sky-700 border-sky-500/25 dark:text-sky-300 dark:border-sky-400/25',
+  violet:
+    'bg-violet-500/10 text-violet-700 border-violet-500/25 dark:text-violet-300 dark:border-violet-400/25',
   emerald:
     'bg-emerald-500/10 text-emerald-700 border-emerald-500/25 dark:text-emerald-300 dark:border-emerald-400/25',
   amber:
@@ -146,7 +149,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCase }) => {
         </p>
       </div>
 
-      {/* Flagship Case Studies Grid */}
+      {/* Flagship Case Studies Grid (Symmetric 2x2) */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {FLAGSHIP_CASES.map((cs, idx) => (
           <motion.div
@@ -155,7 +158,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCase }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.4, delay: idx * 0.06 }}
-            className={idx === 0 ? 'lg:col-span-12' : 'lg:col-span-6'}
+            className="lg:col-span-6"
           >
             <SpotlightCard className="h-full p-6 sm:p-7">
               <div className="flex h-full flex-col justify-between gap-6">
@@ -164,9 +167,11 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCase }) => {
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${ACCENT_MAP[cs.accent]}`}
                     >
-                      {idx === 0 ? (
+                      {cs.id === 'it-live-academy' ? (
                         <Code2 className="h-3.5 w-3.5" />
-                      ) : idx === 1 ? (
+                      ) : cs.id === 'smarter-outsourcing' ? (
+                        <Briefcase className="h-3.5 w-3.5" />
+                      ) : cs.id === 'ustoz-ai' ? (
                         <Sparkles className="h-3.5 w-3.5" />
                       ) : (
                         <Trophy className="h-3.5 w-3.5" />
@@ -178,12 +183,8 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCase }) => {
                     </span>
                   </div>
 
-                  <div
-                    className={`mt-4 grid gap-6 ${
-                      idx === 0 ? 'lg:grid-cols-12 lg:items-center' : ''
-                    }`}
-                  >
-                    <div className={idx === 0 ? 'lg:col-span-8' : ''}>
+                  <div className="mt-4 grid gap-5">
+                    <div>
                       <h3 className="text-xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-2xl">
                         {cs.title}
                       </h3>
@@ -195,11 +196,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCase }) => {
                       </p>
                     </div>
 
-                    <div
-                      className={`grid grid-cols-3 gap-2.5 ${
-                        idx === 0 ? 'lg:col-span-4' : 'mt-1'
-                      }`}
-                    >
+                    <div className="grid grid-cols-3 gap-2.5">
                       {cs.metrics.map((m) => (
                         <div
                           key={m.label}
