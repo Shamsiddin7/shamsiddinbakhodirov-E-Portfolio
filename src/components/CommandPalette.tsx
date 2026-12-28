@@ -87,9 +87,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'act-theme',
         group: 'Actions',
         label:
-          theme === 'dark'
-            ? 'Switch to Swiss Editorial (Light Mode)'
-            : 'Switch to Neo-Bento (Dark Mode)',
+          theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode',
         hint: 'Theme',
         icon:
           theme === 'dark' ? (

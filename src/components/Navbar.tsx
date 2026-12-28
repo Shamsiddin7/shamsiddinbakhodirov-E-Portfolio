@@ -35,7 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {PROFILE.fullName}
             </span>
             <span className="mt-0.5 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-              {theme === 'dark' ? 'Neo-Bento · Tech' : 'Swiss Editorial · CV'}
+              E-Portfolio
             </span>
           </div>
         </a>
@@ -71,9 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onToggleTheme}
             aria-label="Toggle Dark and Light Mode"
             title={
-              theme === 'dark'
-                ? 'Switch to Swiss Editorial Light Mode'
-                : 'Switch to Neo-Bento Dark Mode'
+              theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'
             }
             className="flex h-9 w-9 items-center justify-center rounded-xl border border-paper-300 bg-white text-neutral-700 transition-all hover:border-neutral-400 hover:text-neutral-950 dark:border-obsidian-700 dark:bg-obsidian-900 dark:text-neutral-300 dark:hover:border-neutral-500 dark:hover:text-white"
           >
