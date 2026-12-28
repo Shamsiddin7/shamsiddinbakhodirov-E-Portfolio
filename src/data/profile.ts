@@ -60,7 +60,7 @@ export const PROFILE = {
   cvPath: './Shamsiddin_Bakhodirov_CV.pdf',
   portraitPath: './portrait.jpg',
   heroBio:
-    "I'm a high school student from Uzbekistan who's into web development, AI, debate, and swimming. I like building websites, teaching younger students to code, and taking part in competitions and student projects.",
+    "I'm a high school student from Uzbekistan focused on front-end engineering, applied AI, and competitive debate. I build clean interfaces and mentor younger students in tech, with a strong interest in work where engineering craft meets clear strategy.",
 }
 
 export const HERO_METRICS = [
