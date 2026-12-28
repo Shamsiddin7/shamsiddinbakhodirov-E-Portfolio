@@ -53,7 +53,7 @@ export const HeroBento: React.FC<HeroBentoProps> = ({ onCopyEmail, copied }) => 
           <SpotlightCard className="h-full p-6 sm:p-8 lg:p-10">
             <div className="flex h-full flex-col justify-between gap-8">
               <div>
-                <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-paper-300 bg-paper-50 px-3 py-1 text-xs font-medium text-neutral-700 dark:border-obsidian-700 dark:bg-obsidian-800/80 dark:text-neutral-300">
+                <div className="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-paper-300 bg-paper-50 px-3 py-1.5 text-xs font-medium text-neutral-700 dark:border-obsidian-700 dark:bg-obsidian-800/80 dark:text-neutral-300 sm:rounded-full sm:py-1">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />

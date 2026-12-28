@@ -47,7 +47,8 @@ export const PROFILE = {
   fullName: 'Shamsiddin Bakhodirov',
   monogram: 'SB.',
   roleHeadline: 'Front-End Developer, AI Builder & Strategist',
-  statusText: 'Class of 2027 · Full-Ride Merit Scholar',
+  statusText:
+    'Class of 2027 · Full-Ride Merit Scholar · Rustam Bosimov International School (RBIS)',
   location: 'Gulistan, Uzbekistan',
   timezone: 'UTC+5',
   email: 'shamsiddinbahodirov06@gmail.com',
