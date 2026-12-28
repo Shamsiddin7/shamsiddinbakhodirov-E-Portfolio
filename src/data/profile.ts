@@ -32,7 +32,7 @@ export interface RepoShowcase {
   demoUrl: string
   repoUrl: string
   year: string
-  visualTheme: 'burger' | 'cinema' | 'parallax'
+  visualTheme: 'burger' | 'clerksy' | 'myteam'
 }
 
 export type DossierCategory =
@@ -271,28 +271,28 @@ export const REPO_SHOWCASE: RepoShowcase[] = [
     visualTheme: 'burger',
   },
   {
-    id: 'vue-cinema',
-    name: 'Vue_Cinema',
-    tagline: 'Responsive Streaming & Cinema UI',
+    id: 'clerksy',
+    name: 'clerksy',
+    tagline: 'Responsive HR & People Ops Landing Page',
     description:
-      'High-contrast movie showcase and ticket booking web interface crafted with responsive flexbox/grid layouts, editorial poster cards, trailer sections, and multi-device breakpoints.',
-    stack: ['HTML5', 'CSS3', 'Responsive Grid', 'UI Craft'],
-    demoUrl: 'https://shamsiddin7.github.io/Vue_Cinema/',
-    repoUrl: 'https://github.com/Shamsiddin7/Vue_Cinema',
-    year: '2024',
-    visualTheme: 'cinema',
+      'Interactive multi-section HR platform landing page built with semantic HTML5, modern CSS3 layout systems, and vanilla JavaScript interactivity across responsive breakpoints.',
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
+    demoUrl: 'https://shamsiddin7.github.io/clerksy/',
+    repoUrl: 'https://github.com/Shamsiddin7/clerksy',
+    year: '2026',
+    visualTheme: 'clerksy',
   },
   {
-    id: 'parallax',
-    name: 'Parallax',
-    tagline: 'Multi-Layer Scroll Depth Experience',
+    id: 'myteam',
+    name: 'MyTeam',
+    tagline: 'Multi-Page Responsive Agency Website',
     description:
-      'Smooth layered parallax scrolling showcase pairing scroll-driven coordinate transforms in JavaScript with visual depth composition and crisp viewport transitions.',
-    stack: ['JavaScript', 'HTML5', 'CSS3', 'Scroll Motion'],
-    demoUrl: 'https://shamsiddin7.github.io/Parallax/',
-    repoUrl: 'https://github.com/Shamsiddin7/Parallax',
-    year: '2024',
-    visualTheme: 'parallax',
+      'Complete multi-page creative agency website built with semantic HTML5, modular CSS3 architecture, and JavaScript interactive states for clean navigation across desktop and mobile.',
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'Multi-Page UI'],
+    demoUrl: 'https://shamsiddin7.github.io/MyTeam/',
+    repoUrl: 'https://github.com/Shamsiddin7/MyTeam',
+    year: '2026',
+    visualTheme: 'myteam',
   },
 ]
 

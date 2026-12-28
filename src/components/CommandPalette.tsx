@@ -159,27 +159,27 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           ),
       },
       {
-        id: 'ext-vue',
+        id: 'ext-clerksy',
         group: 'Links & Demos',
-        label: 'Live Demo: Vue_Cinema',
+        label: 'Live Demo: clerksy',
         hint: 'GitHub Pages',
         icon: <ExternalLink className="h-4 w-4" />,
         run: () =>
           window.open(
-            'https://shamsiddin7.github.io/Vue_Cinema/',
+            'https://shamsiddin7.github.io/clerksy/',
             '_blank',
             'noopener,noreferrer'
           ),
       },
       {
-        id: 'ext-parallax',
+        id: 'ext-myteam',
         group: 'Links & Demos',
-        label: 'Live Demo: Parallax',
+        label: 'Live Demo: MyTeam',
         hint: 'GitHub Pages',
         icon: <ExternalLink className="h-4 w-4" />,
         run: () =>
           window.open(
-            'https://shamsiddin7.github.io/Parallax/',
+            'https://shamsiddin7.github.io/MyTeam/',
             '_blank',
             'noopener,noreferrer'
           ),
