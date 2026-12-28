@@ -1,16 +1,18 @@
 import React, { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CheckCircle2, ExternalLink, X } from 'lucide-react'
-import { CaseStudy } from '../data/profile'
+import { CheckCircle2, ExternalLink, ShieldCheck, X, ZoomIn } from 'lucide-react'
+import { CaseStudy, ProofMedia } from '../data/profile'
 
 interface CaseStudyModalProps {
   study: CaseStudy | null
   onClose: () => void
+  onOpenProof: (items: ProofMedia[], title: string, index?: number) => void
 }
 
 export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
   study,
   onClose,
+  onOpenProof,
 }) => {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -91,7 +93,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               ))}
             </div>
 
-            <div className="mt-6 space-y-5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <div className="mt-5 space-y-5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
               <div>
                 <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                   Context
@@ -126,6 +128,44 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   ))}
                 </ul>
               </div>
+
+              {study.proof && study.proof.length > 0 ? (
+                <div>
+                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                    Supporting Documents & Photos
+                  </h4>
+                  <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {study.proof.map((doc, idx) => (
+                      <button
+                        key={doc.src}
+                        type="button"
+                        onClick={() => onOpenProof(study.proof!, study.title, idx)}
+                        className="group overflow-hidden rounded-xl border border-paper-300 bg-paper-50 text-left transition-all hover:border-sky-500/60 dark:border-obsidian-700 dark:bg-obsidian-800/70"
+                      >
+                        <div className="relative h-36 w-full overflow-hidden bg-white dark:bg-obsidian-950">
+                          <img
+                            src={doc.src}
+                            alt={doc.caption}
+                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                          <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                            <ZoomIn className="h-3 w-3" />
+                            Zoom
+                          </span>
+                        </div>
+                        <p className="line-clamp-2 p-2.5 text-[11px] leading-snug text-neutral-600 dark:text-neutral-300">
+                          {doc.caption}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : study.verificationNote ? (
+                <div className="flex items-center gap-2.5 rounded-xl border border-paper-200 bg-paper-50 px-3.5 py-3 text-xs text-neutral-700 dark:border-obsidian-700 dark:bg-obsidian-800/60 dark:text-neutral-300">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500" />
+                  <span>{study.verificationNote}</span>
+                </div>
+              ) : null}
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-paper-200 pt-5 dark:border-obsidian-700">

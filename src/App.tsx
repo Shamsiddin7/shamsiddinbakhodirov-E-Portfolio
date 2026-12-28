@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { CaseStudy, PROFILE } from './data/profile'
+import { CaseStudy, PROFILE, ProofMedia } from './data/profile'
 import { Navbar } from './components/Navbar'
 import { HeroBento } from './components/HeroBento'
 import { FeaturedWork } from './components/FeaturedWork'
@@ -7,6 +7,7 @@ import { ExecutiveDossier } from './components/ExecutiveDossier'
 import { ContactFooter } from './components/ContactFooter'
 import { CommandPalette } from './components/CommandPalette'
 import { CaseStudyModal } from './components/CaseStudyModal'
+import { ProofLightbox } from './components/ProofLightbox'
 
 function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -19,6 +20,11 @@ function App() {
   const [commandOpen, setCommandOpen] = useState(false)
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null)
   const [copied, setCopied] = useState(false)
+  const [lightbox, setLightbox] = useState<{
+    items: ProofMedia[]
+    title: string
+    index: number
+  }>({ items: [], title: '', index: -1 })
 
   useEffect(() => {
     const root = document.documentElement
@@ -51,6 +57,17 @@ function App() {
     setTimeout(() => setCopied(false), 2200)
   }, [])
 
+  const handleOpenProof = useCallback(
+    (items: ProofMedia[], title: string, index = 0) => {
+      setLightbox({ items, title, index })
+    },
+    []
+  )
+
+  const handleCloseProof = useCallback(() => {
+    setLightbox({ items: [], title: '', index: -1 })
+  }, [])
+
   return (
     <div className="relative min-h-screen bg-paper-100 bg-grid-pattern text-neutral-900 transition-colors duration-300 dark:bg-obsidian-950 dark:text-neutral-100">
       {/* Subtle ambient glow in dark mode */}
@@ -67,8 +84,11 @@ function App() {
 
       <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <HeroBento onCopyEmail={handleCopyEmail} copied={copied} />
-        <FeaturedWork onSelectCase={setSelectedCase} />
-        <ExecutiveDossier />
+        <FeaturedWork
+          onSelectCase={setSelectedCase}
+          onOpenProof={handleOpenProof}
+        />
+        <ExecutiveDossier onOpenProof={handleOpenProof} />
         <ContactFooter
           onCopyEmail={handleCopyEmail}
           copied={copied}
@@ -87,6 +107,15 @@ function App() {
       <CaseStudyModal
         study={selectedCase}
         onClose={() => setSelectedCase(null)}
+        onOpenProof={handleOpenProof}
+      />
+
+      <ProofLightbox
+        items={lightbox.items}
+        activeIndex={lightbox.index}
+        title={lightbox.title}
+        onClose={handleCloseProof}
+        onChangeIndex={(idx) => setLightbox((prev) => ({ ...prev, index: idx }))}
       />
     </div>
   )

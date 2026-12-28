@@ -5,22 +5,30 @@ import {
   BookOpen,
   Briefcase,
   CheckCircle2,
+  Compass,
   Download,
   ExternalLink,
   FileText,
   Globe,
   ShieldCheck,
   Terminal,
+  ZoomIn,
 } from 'lucide-react'
 import {
+  ACADEMIC_INTERESTS,
   DOSSIER_ITEMS,
   DossierCategory,
   LANGUAGES,
   PROFILE,
+  ProofMedia,
   QUICK_FACTS,
   TECH_STACK,
 } from '../data/profile'
 import { SpotlightCard } from './SpotlightCard'
+
+interface ExecutiveDossierProps {
+  onOpenProof: (items: ProofMedia[], title: string, index?: number) => void
+}
 
 const TABS: { id: DossierCategory; label: string }[] = [
   { id: 'all', label: 'All Records' },
@@ -30,7 +38,9 @@ const TABS: { id: DossierCategory; label: string }[] = [
   { id: 'service-sport', label: 'Sport & Service' },
 ]
 
-export const ExecutiveDossier: React.FC = () => {
+export const ExecutiveDossier: React.FC<ExecutiveDossierProps> = ({
+  onOpenProof,
+}) => {
   const [activeTab, setActiveTab] = useState<DossierCategory>('all')
 
   const filtered =
@@ -136,6 +146,50 @@ export const ExecutiveDossier: React.FC = () => {
                     ))}
                   </ul>
 
+                  {/* Inline Supporting Proof Thumbnails (Direct on Source Card) */}
+                  {item.proof && item.proof.length > 0 ? (
+                    <div
+                      className={`mt-4 grid gap-2.5 ${
+                        item.proof.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+                      }`}
+                    >
+                      {item.proof.map((doc, idx) => (
+                        <button
+                          key={doc.src}
+                          type="button"
+                          onClick={() => onOpenProof(item.proof!, item.title, idx)}
+                          className="group/doc relative flex items-center gap-3 overflow-hidden rounded-xl border border-paper-200 bg-paper-50/80 p-2 text-left transition-all hover:border-sky-500/50 dark:border-obsidian-700/80 dark:bg-obsidian-800/45 dark:hover:border-sky-400/50"
+                        >
+                          <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border border-paper-300 bg-white dark:border-obsidian-700 dark:bg-obsidian-950">
+                            <img
+                              src={doc.src}
+                              alt={doc.caption}
+                              loading="lazy"
+                              className="h-full w-full object-cover transition-transform duration-300 group-hover/doc:scale-105"
+                            />
+                            <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover/doc:bg-black/35">
+                              <ZoomIn className="h-4 w-4 text-white opacity-0 transition-opacity group-hover/doc:opacity-100" />
+                            </span>
+                          </div>
+                          <div className="min-w-0 flex-1 pr-1">
+                            <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                              <ShieldCheck className="h-3 w-3" />
+                              Verified Proof · Click to zoom
+                            </span>
+                            <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-neutral-600 dark:text-neutral-300">
+                              {doc.caption}
+                            </p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  ) : item.verificationNote ? (
+                    <div className="mt-4 flex items-center gap-2 rounded-xl border border-paper-200/90 bg-paper-50/70 px-3 py-2 text-[11px] text-neutral-600 dark:border-obsidian-700/70 dark:bg-obsidian-800/35 dark:text-neutral-400">
+                      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                      <span>{item.verificationNote}</span>
+                    </div>
+                  ) : null}
+
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {item.tags.map((tag) => (
                       <span
@@ -165,7 +219,7 @@ export const ExecutiveDossier: React.FC = () => {
                 {QUICK_FACTS.map((fact) => (
                   <div
                     key={fact.label}
-                    className="flex items-baseline justify-between gap-2 pt-3 first:pt-0 text-xs"
+                    className="flex items-baseline justify-between gap-2 pt-3 text-xs first:pt-0"
                   >
                     <dt className="text-neutral-500 dark:text-neutral-400">
                       {fact.label}
@@ -201,7 +255,7 @@ export const ExecutiveDossier: React.FC = () => {
               </div>
             </SpotlightCard>
 
-            {/* Core Stack Card (No fake percentages!) */}
+            {/* Core Stack Card */}
             <SpotlightCard className="p-5">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-neutral-900 dark:text-white">
                 <Terminal className="h-4 w-4 text-sky-500" />
@@ -219,7 +273,25 @@ export const ExecutiveDossier: React.FC = () => {
               </div>
             </SpotlightCard>
 
-            {/* Official CV Download Card */}
+            {/* Academic & Personal Interests Card */}
+            <SpotlightCard className="p-5">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-neutral-900 dark:text-white">
+                <Compass className="h-4 w-4 text-sky-500" />
+                <span>Academic & Personal Interests</span>
+              </div>
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
+                {ACADEMIC_INTERESTS.map((interest) => (
+                  <span
+                    key={interest}
+                    className="rounded-lg border border-paper-200 bg-paper-50 px-2.5 py-1 text-[11px] font-medium text-neutral-700 dark:border-obsidian-700/80 dark:bg-obsidian-800/70 dark:text-neutral-300"
+                  >
+                    {interest}
+                  </span>
+                ))}
+              </div>
+            </SpotlightCard>
+
+            {/* Official CV & Portfolio Download Card */}
             <SpotlightCard className="p-5">
               <div className="flex items-start gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-obsidian-950">
@@ -227,11 +299,11 @@ export const ExecutiveDossier: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-neutral-950 dark:text-white">
-                    Official Curriculum Vitae
+                    Official CV & Certificates
                   </h4>
                   <p className="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">
-                    Complete academic, engineering, leadership & awards record
-                    (PDF).
+                    Complete 15-page dossier with certificates, photos & full
+                    Curriculum Vitae (PDF).
                   </p>
                 </div>
               </div>

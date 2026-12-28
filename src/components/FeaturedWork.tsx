@@ -8,7 +8,9 @@ import {
   Film,
   Flame,
   Github,
+  Image as ImageIcon,
   Layers,
+  ShieldCheck,
   Sparkles,
   Trophy,
   UtensilsCrossed,
@@ -17,6 +19,7 @@ import {
   CaseStudy,
   FLAGSHIP_CASES,
   PROFILE,
+  ProofMedia,
   REPO_SHOWCASE,
   RepoShowcase,
 } from '../data/profile'
@@ -24,6 +27,7 @@ import { SpotlightCard } from './SpotlightCard'
 
 interface FeaturedWorkProps {
   onSelectCase: (cs: CaseStudy) => void
+  onOpenProof: (items: ProofMedia[], title: string, index?: number) => void
 }
 
 const ACCENT_MAP: Record<CaseStudy['accent'], string> = {
@@ -127,10 +131,12 @@ const RepoVisualPreview: React.FC<{ theme: RepoShowcase['visualTheme'] }> = ({
   )
 }
 
-export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCase }) => {
+export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
+  onSelectCase,
+  onOpenProof,
+}) => {
   return (
     <section id="work" className="scroll-mt-24 py-10 sm:py-14">
-      {/* Section Header */}
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-sky-700 dark:text-sky-400">
@@ -144,8 +150,8 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCase }) => {
           </h2>
         </div>
         <p className="max-w-md text-sm text-neutral-600 dark:text-neutral-400">
-          Production engineering, regional AI victories, national tournament
-          operations, and interactive front-end builds.
+          Production engineering, commercial CIS sales, regional AI victories,
+          national tournament operations, and interactive front-end builds.
         </p>
       </div>
 
@@ -161,7 +167,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCase }) => {
             className="lg:col-span-6"
           >
             <SpotlightCard className="h-full p-6 sm:p-7">
-              <div className="flex h-full flex-col justify-between gap-6">
+              <div className="flex h-full flex-col justify-between gap-5">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
@@ -183,7 +189,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCase }) => {
                     </span>
                   </div>
 
-                  <div className="mt-4 grid gap-5">
+                  <div className="mt-4 grid gap-4">
                     <div>
                       <h3 className="text-xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-2xl">
                         {cs.title}
@@ -211,6 +217,43 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCase }) => {
                         </div>
                       ))}
                     </div>
+
+                    {/* Inline Proof Thumbnail Strip OR Official Verification Note */}
+                    {cs.proof && cs.proof.length > 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenProof(cs.proof!, cs.title, 0)}
+                        className="group/proof flex items-center gap-3 rounded-xl border border-paper-200 bg-paper-50/70 p-2 text-left transition-colors hover:border-neutral-400 dark:border-obsidian-700/80 dark:bg-obsidian-800/40 dark:hover:border-neutral-500"
+                      >
+                        <div className="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg border border-paper-300 bg-white dark:border-obsidian-700 dark:bg-obsidian-950">
+                          <img
+                            src={cs.proof[0].src}
+                            alt={cs.proof[0].caption}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-300 group-hover/proof:scale-105"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+                            <ImageIcon className="h-3.5 w-3.5 text-emerald-500" />
+                            <span>
+                              {cs.proof.length > 1
+                                ? `Inspect ${cs.proof.length} Verified Documents`
+                                : 'Inspect Verified Document & Photos'}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 truncate text-[11px] text-neutral-500 dark:text-neutral-400">
+                            {cs.proof[0].caption}
+                          </p>
+                        </div>
+                        <ArrowUpRight className="mr-1 h-4 w-4 shrink-0 text-neutral-400 transition-transform group-hover/proof:translate-x-0.5 group-hover/proof:-translate-y-0.5 group-hover/proof:text-sky-500" />
+                      </button>
+                    ) : cs.verificationNote ? (
+                      <div className="flex items-center gap-2.5 rounded-xl border border-paper-200 bg-paper-50/70 px-3 py-2.5 text-xs text-neutral-600 dark:border-obsidian-700/80 dark:bg-obsidian-800/40 dark:text-neutral-300">
+                        <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500" />
+                        <span>{cs.verificationNote}</span>
+                      </div>
+                    ) : null}
                   </div>
                 </div>
 
