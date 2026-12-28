@@ -297,20 +297,28 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
         ))}
       </div>
 
-      {/* Interactive Front-End Repositories Row */}
+      {/* Early Interest Prototypes & Front-End Archive */}
       <div className="mt-8">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
-            <Code2 className="h-4 w-4 text-sky-500" />
-            <span>Interactive Front-End Showcase</span>
-          </h3>
+        <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
+              <Code2 className="h-4 w-4 text-sky-500" />
+              <span>Early Interest Prototypes &amp; Code Archive (2023–2025)</span>
+            </h3>
+            <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              Early interest prototypes built independently between 2023 and 2025
+              while learning how web interfaces work. Kept as an open archive of
+              the hands-on experiments that led to formal training, mentoring
+              50+ students, and production web work.
+            </p>
+          </div>
           <a
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+            className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
           >
-            <span>Browse all 38 live prototypes on GitHub</span>
+            <span>View all 38 early prototypes on GitHub</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
