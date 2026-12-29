@@ -99,7 +99,18 @@ export const ProofLightbox: React.FC<ProofLightboxProps> = ({
                   poster={current.poster}
                   controls
                   autoPlay
+                  muted
                   playsInline
+                  onLoadedMetadata={(e) => {
+                    e.currentTarget.muted = true
+                    e.currentTarget.volume = 0
+                  }}
+                  onVolumeChange={(e) => {
+                    if (!e.currentTarget.muted || e.currentTarget.volume !== 0) {
+                      e.currentTarget.muted = true
+                      e.currentTarget.volume = 0
+                    }
+                  }}
                   className="max-h-[75vh] w-auto max-w-full rounded-lg bg-black shadow-lg"
                 />
               ) : (
