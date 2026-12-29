@@ -99,6 +99,7 @@ export const ProofLightbox: React.FC<ProofLightboxProps> = ({
                   poster={current.poster}
                   controls
                   autoPlay
+                  loop={current.loop}
                   muted
                   playsInline
                   onLoadedMetadata={(e) => {

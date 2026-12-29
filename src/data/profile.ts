@@ -3,6 +3,7 @@ export interface ProofMedia {
   caption: string
   type?: 'image' | 'video'
   poster?: string
+  loop?: boolean
 }
 
 export interface CaseStudy {
@@ -35,7 +36,10 @@ export interface RepoShowcase {
   repoUrl: string
   year: string
   previewImage: string
+  previewVideo: string
   previewDomain: string
+  walkthroughCaption: string
+  walkthroughSteps: string[]
 }
 
 export type DossierCategory =
@@ -278,7 +282,11 @@ export const REPO_SHOWCASE: RepoShowcase[] = [
     repoUrl: 'https://github.com/Shamsiddin7/Burger_Js',
     year: '2025',
     previewImage: './previews/burger-js.png',
+    previewVideo: './previews/burger-js-demo.webm',
     previewDomain: 'shamsiddin7.github.io/Burger_Js',
+    walkthroughCaption:
+      'Burger_Js Walkthrough — 0→100 LVL animation, dynamic item quantities, real-time calorie & price calculation, and itemized Delivery Receipt modal',
+    walkthroughSteps: ['0→100 LVL Counter', 'Live Cart & kcal', 'Receipt Modal'],
   },
   {
     id: 'clerksy',
@@ -291,7 +299,11 @@ export const REPO_SHOWCASE: RepoShowcase[] = [
     repoUrl: 'https://github.com/Shamsiddin7/clerksy',
     year: '2026',
     previewImage: './previews/clerksy.png',
+    previewVideo: './previews/clerksy-demo.webm',
     previewDomain: 'shamsiddin7.github.io/clerksy',
+    walkthroughCaption:
+      'Clerksy Walkthrough — Smooth section navigation, native Discovery Call modal, interactive team-size Plan Estimator, and validated booking flow',
+    walkthroughSteps: ['Sticky Scroll Flow', 'Plan Estimator', 'Discovery Modal'],
   },
   {
     id: 'myteam',
@@ -304,7 +316,11 @@ export const REPO_SHOWCASE: RepoShowcase[] = [
     repoUrl: 'https://github.com/Shamsiddin7/MyTeam',
     year: '2026',
     previewImage: './previews/myteam.png',
+    previewVideo: './previews/myteam-demo.webm',
     previewDomain: 'shamsiddin7.github.io/MyTeam',
+    walkthroughCaption:
+      'MyTeam Walkthrough — Multi-page navigation (Home → About → Contact), expandable Director quote cards, and real-time contact form validation',
+    walkthroughSteps: ['Home → About → Contact', 'Director Flip Cards', 'Validated Form'],
   },
 ]
 

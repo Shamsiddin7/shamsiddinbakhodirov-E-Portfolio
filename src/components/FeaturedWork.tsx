@@ -7,6 +7,8 @@ import {
   ExternalLink,
   Github,
   Image as ImageIcon,
+  Maximize2,
+  Play,
   ShieldCheck,
   Sparkles,
   Trophy,
@@ -36,32 +38,47 @@ const ACCENT_MAP: Record<CaseStudy['accent'], string> = {
     'bg-amber-500/10 text-amber-800 border-amber-500/30 dark:text-amber-300 dark:border-amber-400/25',
 }
 
-const RepoVisualPreview: React.FC<{ repo: RepoShowcase }> = ({ repo }) => {
+const RepoVisualPreview: React.FC<{
+  repo: RepoShowcase
+  onExpand: () => void
+}> = ({ repo, onExpand }) => {
   return (
-    <a
-      href={repo.demoUrl}
-      target="_blank"
-      rel="noreferrer"
-      className="group/shot block overflow-hidden rounded-xl border border-paper-200 bg-paper-50 transition-colors hover:border-sky-500/50 dark:border-obsidian-700/80 dark:bg-obsidian-950 dark:hover:border-sky-400/50"
-    >
+    <div className="group/shot overflow-hidden rounded-xl border border-paper-200 bg-paper-50 transition-colors hover:border-sky-500/50 dark:border-obsidian-700/80 dark:bg-obsidian-950 dark:hover:border-sky-400/50">
       <div className="flex items-center justify-between border-b border-paper-200 bg-paper-100/90 px-3 py-1.5 text-[10px] font-mono text-neutral-500 dark:border-obsidian-800 dark:bg-obsidian-900 dark:text-neutral-400">
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-rose-400/80" />
           <span className="h-2 w-2 rounded-full bg-amber-400/80" />
           <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
         </span>
-        <span className="truncate pl-2">{repo.previewDomain}</span>
+        <span className="truncate px-2">{repo.previewDomain}</span>
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+          Loop
+        </span>
       </div>
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-obsidian-950">
-        <img
-          src={repo.previewImage}
-          alt={`${repo.name} live website preview`}
-          loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover/shot:scale-[1.04]"
+      <button
+        type="button"
+        onClick={onExpand}
+        aria-label={`Watch ${repo.name} walkthrough in fullscreen carousel`}
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-obsidian-950 text-left focus:outline-none"
+      >
+        <video
+          src={repo.previewVideo}
+          poster={repo.previewImage}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover/shot:scale-[1.02]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover/shot:opacity-10" />
-      </div>
-    </a>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
+        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-lg border border-white/20 bg-black/65 px-2 py-1 font-mono text-[10px] font-medium text-white backdrop-blur-md transition-all group-hover/shot:bg-sky-500 group-hover/shot:border-sky-400">
+          <Maximize2 className="h-3 w-3" />
+          <span>Expand Reel</span>
+        </span>
+      </button>
+    </div>
   )
 }
 
@@ -248,15 +265,37 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
               50+ students, and production web work.
             </p>
           </div>
-          <a
-            href={PROFILE.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-          >
-            <span>View all 38 early prototypes on GitHub</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                onOpenProof(
+                  REPO_SHOWCASE.map((r) => ({
+                    src: r.previewVideo,
+                    poster: r.previewImage,
+                    caption: r.walkthroughCaption,
+                    type: 'video' as const,
+                    loop: true,
+                  })),
+                  'Interactive Prototype Walkthrough Carousel',
+                  0
+                )
+              }
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 font-mono text-xs font-semibold text-sky-700 transition-colors hover:bg-sky-500/20 dark:border-sky-400/30 dark:text-sky-300"
+            >
+              <Play className="h-3 w-3 fill-current" />
+              <span>Walkthrough Reel (3)</span>
+            </button>
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+            >
+              <span>View all 38 early prototypes on GitHub</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -271,7 +310,22 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
               <SpotlightCard className="h-full p-5">
                 <div className="flex h-full flex-col justify-between gap-4">
                   <div>
-                    <RepoVisualPreview repo={repo} />
+                    <RepoVisualPreview
+                      repo={repo}
+                      onExpand={() =>
+                        onOpenProof(
+                          REPO_SHOWCASE.map((r) => ({
+                            src: r.previewVideo,
+                            poster: r.previewImage,
+                            caption: r.walkthroughCaption,
+                            type: 'video' as const,
+                            loop: true,
+                          })),
+                          'Interactive Prototype Walkthrough Carousel',
+                          idx
+                        )
+                      }
+                    />
                     <div className="mt-4 flex items-center justify-between gap-2">
                       <h4 className="text-base font-bold text-neutral-950 dark:text-white">
                         {repo.name}
@@ -286,6 +340,14 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
                     <p className="mt-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
                       {repo.description}
                     </p>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-neutral-500 dark:text-neutral-400">
+                      {repo.walkthroughSteps.map((step) => (
+                        <span key={step} className="inline-flex items-center gap-1">
+                          <span className="h-1 w-1 rounded-full bg-emerald-500" />
+                          <span>{step}</span>
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="space-y-3 border-t border-paper-200 pt-3 dark:border-obsidian-700/80">
