@@ -504,7 +504,18 @@ export const DOSSIER_ITEMS: DossierItem[] = [
       'Combined financial modeling with crisp courtroom-style argumentation',
     ],
     tags: ['Economics', 'Financial Literacy', 'National Debate'],
-    verificationNote: 'Held at Renessans National Educational Camp · Official Camp Program Record',
+    proof: [
+      {
+        src: './proof/financopedia-presentation.jpg',
+        caption:
+          'Financopedia National Business Debate (Sep 20, 2026) — Presenting our team solution and economic analysis on stage at Renessans Camp',
+      },
+      {
+        src: './proof/financopedia-team.jpg',
+        caption:
+          'Financopedia National Business Debate — 1st Place winning 20-member squad on stage at Renessans Academic Camp',
+      },
+    ],
   },
   {
     id: 'lead-vericase',
