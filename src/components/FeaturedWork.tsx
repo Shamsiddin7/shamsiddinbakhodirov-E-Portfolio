@@ -265,7 +265,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
               50+ students, and production web work.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex shrink-0 flex-wrap items-center gap-3 sm:flex-col sm:items-end sm:justify-end sm:gap-2">
             <button
               type="button"
               onClick={() =>
