@@ -146,6 +146,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         run: () => window.open('https://itliveacademy.uz/', '_blank', 'noopener,noreferrer'),
       },
       {
+        id: 'ext-smarter',
+        group: 'Links & Demos',
+        label: 'Company Site: SMARTER Outsourcing',
+        hint: 'smter.ru',
+        icon: <ExternalLink className="h-4 w-4" />,
+        run: () => window.open('https://smter.ru/', '_blank', 'noopener,noreferrer'),
+      },
+      {
         id: 'ext-burger',
         group: 'Links & Demos',
         label: 'Live Demo: Burger_Js',

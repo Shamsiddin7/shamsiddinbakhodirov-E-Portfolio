@@ -2,10 +2,11 @@ import React from 'react'
 
 const INLINE_LINKS: Record<string, string> = {
   'itliveacademy.uz': 'https://itliveacademy.uz/',
+  'smter.ru': 'https://smter.ru/',
   't.me/TheOpenBoard_com': 'https://t.me/TheOpenBoard_com',
 }
 
-const LINK_REGEX = /(itliveacademy\.uz|t\.me\/TheOpenBoard_com)/g
+const LINK_REGEX = /(itliveacademy\.uz|smter\.ru|t\.me\/TheOpenBoard_com)/g
 
 export function renderTextWithLinks(text: string): React.ReactNode {
   const parts = text.split(LINK_REGEX)

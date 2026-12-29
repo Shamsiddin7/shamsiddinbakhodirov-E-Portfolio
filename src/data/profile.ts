@@ -175,9 +175,9 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
       { label: 'Performance', value: 'KPI Target+' },
     ],
     context:
-      'Balancing full high school coursework alongside a commercial remote sales role across the CIS market required disciplined time management, persuasive communication, and strict CRM accountability.',
+      'Balancing full high school coursework alongside a commercial remote sales role at SMARTER (smter.ru) across the CIS market required disciplined time management, persuasive communication, and strict CRM accountability.',
     execution: [
-      'Conducted high-volume inbound and outbound calls across the CIS region, pitching products and converting prospective leads into closed sales.',
+      'Conducted high-volume inbound and outbound calls across the CIS region for SMARTER Outsourcing Contact Center (smter.ru), pitching products and converting prospective leads into closed sales.',
       'Maintained structured customer profiles, follow-up queues, and end-to-end sales pipelines inside CRM software.',
       'Resolved client inquiries and built customer rapport through clear communication and tailored product recommendations.',
     ],
@@ -186,11 +186,13 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
       'Built practical commercial resilience, pipeline discipline, and cross-border client communication skills rare at the high school level.',
     ],
     tags: ['CRM Pipelines', 'B2C Sales', 'CIS Market', 'KPI Execution', 'Client Support'],
+    liveUrl: 'https://smter.ru/',
+    liveLabel: 'Company Website',
     proof: [
       {
         src: './proof/smarter-contact-center.jpg',
         caption:
-          'SMARTER Outsourcing Contact Center — CIS-region contact center platform and customer operations overview',
+          'SMARTER Outsourcing Contact Center (smter.ru) — CIS-region contact center platform and customer operations overview',
       },
     ],
     accent: 'violet',
@@ -358,7 +360,7 @@ export const DOSSIER_ITEMS: DossierItem[] = [
     location: 'CIS Region · Part-time (182 days)',
     badge: 'Work Experience',
     summary:
-      'Conducted high-volume inbound and outbound calls across the CIS region, managing CRM sales pipelines and consistently meeting or exceeding monthly conversion KPIs.',
+      'Conducted high-volume inbound and outbound calls across the CIS region at SMARTER (smter.ru), managing CRM sales pipelines and consistently meeting or exceeding monthly conversion KPIs.',
     highlights: [
       'Managed end-to-end client profiles & pipelines inside CRM software',
       'Converted prospective leads via tailored product pitches across CIS',
@@ -368,7 +370,7 @@ export const DOSSIER_ITEMS: DossierItem[] = [
     proof: [
       {
         src: './proof/smarter-contact-center.jpg',
-        caption: 'SMARTER Outsourcing Contact Center — CIS Operations Overview',
+        caption: 'SMARTER Outsourcing Contact Center (smter.ru) — CIS Operations Overview',
       },
     ],
   },
