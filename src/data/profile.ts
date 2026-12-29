@@ -1,6 +1,8 @@
 export interface ProofMedia {
   src: string
   caption: string
+  type?: 'image' | 'video'
+  poster?: string
 }
 
 export interface CaseStudy {
@@ -253,6 +255,13 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
         caption:
           'National OpenBoard Chess Tournament 2 (Dec 21, 2026) — Olympiad hall, player coffee break, winners podium & organizing team at RBIS',
       },
+      {
+        src: './proof/openboard-tournament.mp4',
+        caption:
+          'National OpenBoard Chess Tournament 2 — Event Highlight Video (Dec 21, 2026)',
+        type: 'video',
+        poster: './proof/openboard-chess.jpg',
+      },
     ],
     accent: 'amber',
   },
@@ -437,6 +446,13 @@ export const DOSSIER_ITEMS: DossierItem[] = [
         src: './proof/openboard-chess.jpg',
         caption:
           'National OpenBoard Chess Tournament 2 — Tournament Hall, Coffee Break & Winners Photos (Dec 21, 2026)',
+      },
+      {
+        src: './proof/openboard-tournament.mp4',
+        caption:
+          'National OpenBoard Chess Tournament 2 — Event Highlight Video (Dec 21, 2026)',
+        type: 'video',
+        poster: './proof/openboard-chess.jpg',
       },
     ],
   },

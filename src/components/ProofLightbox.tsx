@@ -92,11 +92,23 @@ export const ProofLightbox: React.FC<ProofLightboxProps> = ({
             </div>
 
             <div className="relative flex flex-1 items-center justify-center overflow-auto bg-black/50 p-3 sm:p-5">
-              <img
-                src={current.src}
-                alt={current.caption}
-                className="max-h-[75vh] w-auto max-w-full rounded-lg object-contain shadow-lg"
-              />
+              {current.type === 'video' ? (
+                <video
+                  key={current.src}
+                  src={current.src}
+                  poster={current.poster}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="max-h-[75vh] w-auto max-w-full rounded-lg bg-black shadow-lg"
+                />
+              ) : (
+                <img
+                  src={current.src}
+                  alt={current.caption}
+                  className="max-h-[75vh] w-auto max-w-full rounded-lg object-contain shadow-lg"
+                />
+              )}
 
               {items.length > 1 && (
                 <>
@@ -105,16 +117,16 @@ export const ProofLightbox: React.FC<ProofLightboxProps> = ({
                     onClick={() =>
                       onChangeIndex((activeIndex - 1 + items.length) % items.length)
                     }
-                    aria-label="Previous image"
-                    className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur transition-colors hover:bg-black/85"
+                    aria-label="Previous item"
+                    className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur transition-colors hover:bg-black/85"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => onChangeIndex((activeIndex + 1) % items.length)}
-                    aria-label="Next image"
-                    className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur transition-colors hover:bg-black/85"
+                    aria-label="Next item"
+                    className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur transition-colors hover:bg-black/85"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>

@@ -171,9 +171,11 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
                           <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
                             <ImageIcon className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
                             <span className="truncate">
-                              {cs.proof.length > 1
-                                ? `Inspect ${cs.proof.length} Verified Documents`
-                                : 'Inspect Verified Document & Photos'}
+                              {cs.proof.some((p) => p.type === 'video')
+                                ? 'Inspect Photos & Event Video'
+                                : cs.proof.length > 1
+                                  ? `Inspect ${cs.proof.length} Verified Documents`
+                                  : 'Inspect Verified Document & Photos'}
                             </span>
                           </div>
                           <p className="mt-0.5 truncate text-[11px] text-neutral-500 dark:text-neutral-400">

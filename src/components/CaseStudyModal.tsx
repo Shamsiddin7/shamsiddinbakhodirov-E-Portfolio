@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CheckCircle2, ExternalLink, ShieldCheck, X, ZoomIn } from 'lucide-react'
+import { CheckCircle2, ExternalLink, Play, ShieldCheck, X, ZoomIn } from 'lucide-react'
 import { CaseStudy, ProofMedia } from '../data/profile'
 import { renderTextWithLinks } from '../utils/linkify'
 
@@ -145,14 +145,28 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                       >
                         <div className="relative h-36 w-full overflow-hidden bg-white dark:bg-obsidian-950">
                           <img
-                            src={doc.src}
+                            src={doc.type === 'video' ? doc.poster || doc.src : doc.src}
                             alt={doc.caption}
                             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                           />
-                          <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">
-                            <ZoomIn className="h-3 w-3" />
-                            Zoom
-                          </span>
+                          {doc.type === 'video' ? (
+                            <>
+                              <span className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover:bg-black/40">
+                                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/65 text-white shadow-lg backdrop-blur transition-transform duration-200 group-hover:scale-110">
+                                  <Play className="ml-0.5 h-5 w-5 fill-current" />
+                                </span>
+                              </span>
+                              <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                                <Play className="h-3 w-3 fill-current" />
+                                Watch
+                              </span>
+                            </>
+                          ) : (
+                            <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                              <ZoomIn className="h-3 w-3" />
+                              Zoom
+                            </span>
+                          )}
                         </div>
                         <p className="line-clamp-2 p-2.5 text-[11px] leading-snug text-neutral-600 dark:text-neutral-300">
                           {doc.caption}

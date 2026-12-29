@@ -10,6 +10,7 @@ import {
   ExternalLink,
   FileText,
   Globe,
+  Play,
   ShieldCheck,
   Terminal,
   ZoomIn,
@@ -163,19 +164,27 @@ export const ExecutiveDossier: React.FC<ExecutiveDossierProps> = ({
                         >
                           <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border border-paper-300 bg-white dark:border-obsidian-700 dark:bg-obsidian-950">
                             <img
-                              src={doc.src}
+                              src={doc.type === 'video' ? doc.poster || doc.src : doc.src}
                               alt={doc.caption}
                               loading="lazy"
                               className="h-full w-full object-cover transition-transform duration-300 group-hover/doc:scale-105"
                             />
-                            <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover/doc:bg-black/35">
-                              <ZoomIn className="h-4 w-4 text-white opacity-0 transition-opacity group-hover/doc:opacity-100" />
-                            </span>
+                            {doc.type === 'video' ? (
+                              <span className="absolute inset-0 flex items-center justify-center bg-black/45 transition-colors group-hover/doc:bg-black/55">
+                                <Play className="ml-0.5 h-5 w-5 fill-current text-white drop-shadow" />
+                              </span>
+                            ) : (
+                              <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover/doc:bg-black/35">
+                                <ZoomIn className="h-4 w-4 text-white opacity-0 transition-opacity group-hover/doc:opacity-100" />
+                              </span>
+                            )}
                           </div>
                           <div className="min-w-0 flex-1 pr-1">
                             <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                               <ShieldCheck className="h-3 w-3" />
-                              Verified Proof · Click to zoom
+                              {doc.type === 'video'
+                                ? 'Verified Video · Click to watch'
+                                : 'Verified Proof · Click to zoom'}
                             </span>
                             <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-neutral-600 dark:text-neutral-300">
                               {doc.caption}
