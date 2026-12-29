@@ -143,12 +143,22 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                         onClick={() => onOpenProof(study.proof!, study.title, idx)}
                         className="group overflow-hidden rounded-xl border border-paper-300 bg-paper-50 text-left transition-all hover:border-sky-500/60 dark:border-obsidian-700 dark:bg-obsidian-800/70"
                       >
-                        <div className="relative h-36 w-full overflow-hidden bg-white dark:bg-obsidian-950">
-                          <img
-                            src={doc.type === 'video' ? doc.poster || doc.src : doc.src}
-                            alt={doc.caption}
-                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
+                        <div className="relative h-36 w-full overflow-hidden bg-black dark:bg-obsidian-950">
+                          {doc.type === 'video' ? (
+                            <video
+                              src={`${doc.src}#t=0.1`}
+                              muted
+                              playsInline
+                              preload="metadata"
+                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                          ) : (
+                            <img
+                              src={doc.src}
+                              alt={doc.caption}
+                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                          )}
                           {doc.type === 'video' ? (
                             <>
                               <span className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover:bg-black/40">

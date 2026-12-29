@@ -162,13 +162,23 @@ export const ExecutiveDossier: React.FC<ExecutiveDossierProps> = ({
                           onClick={() => onOpenProof(item.proof!, item.title, idx)}
                           className="group/doc relative flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-paper-200 bg-paper-50/80 p-2 text-left transition-all hover:border-sky-500/50 dark:border-obsidian-700/80 dark:bg-obsidian-800/45 dark:hover:border-sky-400/50"
                         >
-                          <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border border-paper-300 bg-white dark:border-obsidian-700 dark:bg-obsidian-950">
-                            <img
-                              src={doc.type === 'video' ? doc.poster || doc.src : doc.src}
-                              alt={doc.caption}
-                              loading="lazy"
-                              className="h-full w-full object-cover transition-transform duration-300 group-hover/doc:scale-105"
-                            />
+                          <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border border-paper-300 bg-black dark:border-obsidian-700 dark:bg-obsidian-950">
+                            {doc.type === 'video' ? (
+                              <video
+                                src={`${doc.src}#t=0.1`}
+                                muted
+                                playsInline
+                                preload="metadata"
+                                className="h-full w-full object-cover transition-transform duration-300 group-hover/doc:scale-105"
+                              />
+                            ) : (
+                              <img
+                                src={doc.src}
+                                alt={doc.caption}
+                                loading="lazy"
+                                className="h-full w-full object-cover transition-transform duration-300 group-hover/doc:scale-105"
+                              />
+                            )}
                             {doc.type === 'video' ? (
                               <span className="absolute inset-0 flex items-center justify-center bg-black/45 transition-colors group-hover/doc:bg-black/55">
                                 <Play className="ml-0.5 h-5 w-5 fill-current text-white drop-shadow" />

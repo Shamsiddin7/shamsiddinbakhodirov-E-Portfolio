@@ -260,7 +260,6 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
         caption:
           'National OpenBoard Chess Tournament 2 — Event Highlight Video (Dec 21, 2026)',
         type: 'video',
-        poster: './proof/openboard-chess.jpg',
       },
     ],
     accent: 'amber',
@@ -452,7 +451,6 @@ export const DOSSIER_ITEMS: DossierItem[] = [
         caption:
           'National OpenBoard Chess Tournament 2 — Event Highlight Video (Dec 21, 2026)',
         type: 'video',
-        poster: './proof/openboard-chess.jpg',
       },
     ],
   },
