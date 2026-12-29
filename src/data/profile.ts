@@ -7,6 +7,7 @@ export interface ProofMedia {
   group?: 'document' | 'faculty' | 'gallery'
   label?: string
   sublabel?: string
+  objectPosition?: string
 }
 
 export interface CaseStudy {
@@ -599,6 +600,7 @@ export const DOSSIER_ITEMS: DossierItem[] = [
         group: 'faculty',
         label: 'Japan Dlamini',
         sublabel: 'Accounting Teacher',
+        objectPosition: '50% 15%',
       },
       {
         src: './proof/renessans-teacher-business.jpg',
@@ -606,6 +608,7 @@ export const DOSSIER_ITEMS: DossierItem[] = [
         group: 'faculty',
         label: "Mokhir To'raboyev",
         sublabel: 'Business Teacher',
+        objectPosition: '50% 36%',
       },
       {
         src: './proof/renessans-teacher-gp.jpg',
@@ -614,6 +617,7 @@ export const DOSSIER_ITEMS: DossierItem[] = [
         group: 'faculty',
         label: 'Xaytimmatov Omonboy',
         sublabel: 'Global Perspectives Teacher',
+        objectPosition: '50% 55%',
       },
       {
         src: './proof/renessans-group-2.jpg',

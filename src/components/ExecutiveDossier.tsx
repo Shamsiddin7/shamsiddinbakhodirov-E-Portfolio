@@ -211,6 +211,11 @@ export const ExecutiveDossier: React.FC<ExecutiveDossierProps> = ({
                                         src={doc.src}
                                         alt={doc.caption}
                                         loading="lazy"
+                                        style={
+                                          doc.objectPosition
+                                            ? { objectPosition: doc.objectPosition }
+                                            : undefined
+                                        }
                                         className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/fac:scale-105"
                                       />
                                       <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-md bg-black/60 text-white opacity-0 backdrop-blur transition-opacity group-hover/fac:opacity-100">
