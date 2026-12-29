@@ -10,6 +10,8 @@ import {
   ExternalLink,
   FileText,
   Globe,
+  GraduationCap,
+  Images,
   Play,
   ShieldCheck,
   Terminal,
@@ -150,59 +152,182 @@ export const ExecutiveDossier: React.FC<ExecutiveDossierProps> = ({
 
                   {/* Inline Supporting Proof Thumbnails (Direct on Source Card) */}
                   {item.proof && item.proof.length > 0 ? (
-                    <div
-                      className={`mt-4 grid gap-2.5 ${
-                        item.proof.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
-                      }`}
-                    >
-                      {item.proof.map((doc, idx) => (
-                        <button
-                          key={doc.src}
-                          type="button"
-                          onClick={() => onOpenProof(item.proof!, item.title, idx)}
-                          className="group/doc relative flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-paper-200 bg-paper-50/80 p-2 text-left transition-all hover:border-sky-500/50 dark:border-obsidian-700/80 dark:bg-obsidian-800/45 dark:hover:border-sky-400/50"
-                        >
-                          <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border border-paper-300 bg-black dark:border-obsidian-700 dark:bg-obsidian-950">
-                            {doc.type === 'video' ? (
-                              <video
-                                src={`${doc.src}#t=0.1`}
-                                muted
-                                playsInline
-                                preload="metadata"
-                                className="h-full w-full object-cover transition-transform duration-300 group-hover/doc:scale-105"
-                              />
-                            ) : (
-                              <img
-                                src={doc.src}
-                                alt={doc.caption}
-                                loading="lazy"
-                                className="h-full w-full object-cover transition-transform duration-300 group-hover/doc:scale-105"
-                              />
-                            )}
-                            {doc.type === 'video' ? (
-                              <span className="absolute inset-0 flex items-center justify-center bg-black/45 transition-colors group-hover/doc:bg-black/55">
-                                <Play className="ml-0.5 h-5 w-5 fill-current text-white drop-shadow" />
-                              </span>
-                            ) : (
-                              <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover/doc:bg-black/35">
-                                <ZoomIn className="h-4 w-4 text-white opacity-0 transition-opacity group-hover/doc:opacity-100" />
-                              </span>
-                            )}
+                    item.proof.some((p) => p.group) ? (
+                      <div className="mt-4 space-y-3.5">
+                        {/* 1. Official Document(s) */}
+                        {item.proof
+                          .map((doc, idx) => ({ doc, idx }))
+                          .filter(({ doc }) => doc.group === 'document')
+                          .map(({ doc, idx }) => (
+                            <button
+                              key={doc.src}
+                              type="button"
+                              onClick={() => onOpenProof(item.proof!, item.title, idx)}
+                              className="group/doc relative flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-paper-200 bg-paper-50/80 p-2 text-left transition-all hover:border-sky-500/50 dark:border-obsidian-700/80 dark:bg-obsidian-800/45 dark:hover:border-sky-400/50"
+                            >
+                              <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border border-paper-300 bg-white dark:border-obsidian-700 dark:bg-obsidian-950">
+                                <img
+                                  src={doc.src}
+                                  alt={doc.caption}
+                                  loading="lazy"
+                                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/doc:scale-105"
+                                />
+                                <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover/doc:bg-black/35">
+                                  <ZoomIn className="h-4 w-4 text-white opacity-0 transition-opacity group-hover/doc:opacity-100" />
+                                </span>
+                              </div>
+                              <div className="min-w-0 flex-1 pr-1">
+                                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                                  <ShieldCheck className="h-3 w-3" />
+                                  {doc.label || 'Official Document · Click to zoom'}
+                                </span>
+                                <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-neutral-600 dark:text-neutral-300">
+                                  {doc.sublabel || doc.caption}
+                                </p>
+                              </div>
+                            </button>
+                          ))}
+
+                        {/* 2. Faculty & Teachers with Subject Mini-Descriptions */}
+                        {item.proof.some((p) => p.group === 'faculty') && (
+                          <div>
+                            <div className="mb-2 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                              <GraduationCap className="h-3.5 w-3.5 text-sky-500" />
+                              <span>Program Teachers &amp; Mentors</span>
+                            </div>
+                            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                              {item.proof
+                                .map((doc, idx) => ({ doc, idx }))
+                                .filter(({ doc }) => doc.group === 'faculty')
+                                .map(({ doc, idx }) => (
+                                  <button
+                                    key={doc.src}
+                                    type="button"
+                                    onClick={() => onOpenProof(item.proof!, item.title, idx)}
+                                    className="group/fac flex flex-col overflow-hidden rounded-xl border border-paper-200 bg-paper-50/80 text-left transition-all hover:border-sky-500/50 dark:border-obsidian-700/80 dark:bg-obsidian-800/45 dark:hover:border-sky-400/50"
+                                  >
+                                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-obsidian-950">
+                                      <img
+                                        src={doc.src}
+                                        alt={doc.caption}
+                                        loading="lazy"
+                                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/fac:scale-105"
+                                      />
+                                      <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-md bg-black/60 text-white opacity-0 backdrop-blur transition-opacity group-hover/fac:opacity-100">
+                                        <ZoomIn className="h-3.5 w-3.5" />
+                                      </span>
+                                    </div>
+                                    <div className="p-2.5">
+                                      <p className="truncate text-xs font-bold text-neutral-900 dark:text-white">
+                                        {doc.label}
+                                      </p>
+                                      <p className="mt-0.5 truncate font-mono text-[10px] font-medium text-sky-700 dark:text-sky-400">
+                                        {doc.sublabel}
+                                      </p>
+                                    </div>
+                                  </button>
+                                ))}
+                            </div>
                           </div>
-                          <div className="min-w-0 flex-1 pr-1">
-                            <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                              <ShieldCheck className="h-3 w-3" />
-                              {doc.type === 'video'
-                                ? 'Verified Video · Click to watch'
-                                : 'Verified Proof · Click to zoom'}
-                            </span>
-                            <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-neutral-600 dark:text-neutral-300">
-                              {doc.caption}
-                            </p>
+                        )}
+
+                        {/* 3. Cohort & Camp Group Photos */}
+                        {item.proof.some((p) => p.group === 'gallery') && (
+                          <div>
+                            <div className="mb-2 flex items-center justify-between gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                              <span className="inline-flex items-center gap-1.5">
+                                <Images className="h-3.5 w-3.5 text-emerald-500" />
+                                <span>
+                                  Cohort &amp; Camp Photos (
+                                  {item.proof.filter((p) => p.group === 'gallery').length})
+                                </span>
+                              </span>
+                              <span className="text-[10px] font-normal normal-case text-neutral-400 dark:text-neutral-500">
+                                Click any photo to browse gallery
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-7">
+                              {item.proof
+                                .map((doc, idx) => ({ doc, idx }))
+                                .filter(({ doc }) => doc.group === 'gallery')
+                                .map(({ doc, idx }) => (
+                                  <button
+                                    key={doc.src}
+                                    type="button"
+                                    onClick={() => onOpenProof(item.proof!, item.title, idx)}
+                                    title={doc.caption}
+                                    className="group/gal relative aspect-square overflow-hidden rounded-lg border border-paper-300 bg-obsidian-950 transition-all hover:border-sky-500/70 dark:border-obsidian-700"
+                                  >
+                                    <img
+                                      src={doc.src}
+                                      alt={doc.caption}
+                                      loading="lazy"
+                                      className="h-full w-full object-cover transition-transform duration-300 group-hover/gal:scale-110"
+                                    />
+                                    <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover/gal:bg-black/35">
+                                      <ZoomIn className="h-3.5 w-3.5 text-white opacity-0 transition-opacity group-hover/gal:opacity-100" />
+                                    </span>
+                                  </button>
+                                ))}
+                            </div>
                           </div>
-                        </button>
-                      ))}
-                    </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div
+                        className={`mt-4 grid gap-2.5 ${
+                          item.proof.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+                        }`}
+                      >
+                        {item.proof.map((doc, idx) => (
+                          <button
+                            key={doc.src}
+                            type="button"
+                            onClick={() => onOpenProof(item.proof!, item.title, idx)}
+                            className="group/doc relative flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-paper-200 bg-paper-50/80 p-2 text-left transition-all hover:border-sky-500/50 dark:border-obsidian-700/80 dark:bg-obsidian-800/45 dark:hover:border-sky-400/50"
+                          >
+                            <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border border-paper-300 bg-black dark:border-obsidian-700 dark:bg-obsidian-950">
+                              {doc.type === 'video' ? (
+                                <video
+                                  src={`${doc.src}#t=0.1`}
+                                  muted
+                                  playsInline
+                                  preload="metadata"
+                                  className="h-full w-full object-cover transition-transform duration-300 group-hover/doc:scale-105"
+                                />
+                              ) : (
+                                <img
+                                  src={doc.src}
+                                  alt={doc.caption}
+                                  loading="lazy"
+                                  className="h-full w-full object-cover transition-transform duration-300 group-hover/doc:scale-105"
+                                />
+                              )}
+                              {doc.type === 'video' ? (
+                                <span className="absolute inset-0 flex items-center justify-center bg-black/45 transition-colors group-hover/doc:bg-black/55">
+                                  <Play className="ml-0.5 h-5 w-5 fill-current text-white drop-shadow" />
+                                </span>
+                              ) : (
+                                <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover/doc:bg-black/35">
+                                  <ZoomIn className="h-4 w-4 text-white opacity-0 transition-opacity group-hover/doc:opacity-100" />
+                                </span>
+                              )}
+                            </div>
+                            <div className="min-w-0 flex-1 pr-1">
+                              <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                                <ShieldCheck className="h-3 w-3" />
+                                {doc.type === 'video'
+                                  ? 'Verified Video · Click to watch'
+                                  : 'Verified Proof · Click to zoom'}
+                              </span>
+                              <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-neutral-600 dark:text-neutral-300">
+                                {doc.caption}
+                              </p>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    )
                   ) : item.verificationNote ? (
                     <div className="mt-4 flex items-center gap-2 rounded-xl border border-paper-200/90 bg-paper-50/70 px-3 py-2 text-[11px] text-neutral-600 dark:border-obsidian-700/70 dark:bg-obsidian-800/35 dark:text-neutral-400">
                       <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-500" />

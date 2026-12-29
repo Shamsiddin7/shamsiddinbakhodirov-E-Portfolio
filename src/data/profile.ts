@@ -4,6 +4,9 @@ export interface ProofMedia {
   type?: 'image' | 'video'
   poster?: string
   loop?: boolean
+  group?: 'document' | 'faculty' | 'gallery'
+  label?: string
+  sublabel?: string
 }
 
 export interface CaseStudy {
@@ -583,9 +586,72 @@ export const DOSSIER_ITEMS: DossierItem[] = [
     tags: ['National Scholar', 'Cambridge Modules', 'Business & Accounting'],
     proof: [
       {
-        src: './proof/renessans-scholar.jpg',
+        src: './proof/renessans-official-letter.jpg',
         caption:
-          'Official Confirmation Letter (No. SS-20-216, Agency for Specialized Educational Institutions) & Renessans Camp Cohort Photos',
+          'Official Confirmation Letter (No. SS-20-216, Oct 27, 2026) — Agency for Specialized Educational Institutions under the Ministry of Education and Science of Uzbekistan',
+        group: 'document',
+        label: 'Official Confirmation Letter (HD)',
+        sublabel: 'Agency for Specialized Educational Institutions · No. SS-20-216',
+      },
+      {
+        src: './proof/renessans-teacher-accounting.jpg',
+        caption: 'With Japan Dlamini — Accounting Teacher at Renessans Academic Camp',
+        group: 'faculty',
+        label: 'Japan Dlamini',
+        sublabel: 'Accounting Teacher',
+      },
+      {
+        src: './proof/renessans-teacher-business.jpg',
+        caption: "With Mokhir To'raboyev — Business Teacher at Renessans Academic Camp",
+        group: 'faculty',
+        label: "Mokhir To'raboyev",
+        sublabel: 'Business Teacher',
+      },
+      {
+        src: './proof/renessans-teacher-gp.jpg',
+        caption:
+          'With Xaytimmatov Omonboy — Global Perspectives Teacher at Renessans Academic Camp',
+        group: 'faculty',
+        label: 'Xaytimmatov Omonboy',
+        sublabel: 'Global Perspectives Teacher',
+      },
+      {
+        src: './proof/renessans-group-2.jpg',
+        caption:
+          '"President\'s Talented Children" Talent Stage — Renessans Academic Camp National Scholar Cohort',
+        group: 'gallery',
+      },
+      {
+        src: './proof/renessans-group-4.jpg',
+        caption:
+          'Renessans Academic Camp Cohort in the Mountains with Japan Dlamini (Accounting Teacher)',
+        group: 'gallery',
+      },
+      {
+        src: './proof/renessans-group-1.jpg',
+        caption: 'Renessans Academic Camp Courtyard — Full Cohort Group Photo',
+        group: 'gallery',
+      },
+      {
+        src: './proof/renessans-group-5.jpg',
+        caption: 'Renessans Academic Camp Main Hall — National Scholar Cohort',
+        group: 'gallery',
+      },
+      {
+        src: './proof/renessans-group-3.jpg',
+        caption: 'Renessans Academic Camp — Classroom Seminar Cohort Photo',
+        group: 'gallery',
+      },
+      {
+        src: './proof/renessans-group-6.jpg',
+        caption: 'Group 9 Aerial Formation ("9") — Renessans Academic Camp',
+        group: 'gallery',
+      },
+      {
+        src: './proof/renessans-group-7.jpg',
+        caption:
+          "Renessans Academic Camp Team Photo with Mokhir To'raboyev (Business Teacher)",
+        group: 'gallery',
       },
     ],
   },
