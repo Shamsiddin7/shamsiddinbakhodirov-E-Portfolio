@@ -25,6 +25,7 @@ import {
   TECH_STACK,
 } from '../data/profile'
 import { SpotlightCard } from './SpotlightCard'
+import { renderTextWithLinks } from '../utils/linkify'
 
 interface ExecutiveDossierProps {
   onOpenProof: (items: ProofMedia[], title: string, index?: number) => void
@@ -131,7 +132,7 @@ export const ExecutiveDossier: React.FC<ExecutiveDossierProps> = ({
                   </p>
 
                   <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-                    {item.summary}
+                    {renderTextWithLinks(item.summary)}
                   </p>
 
                   <ul className="mt-3 space-y-1.5">
@@ -141,7 +142,7 @@ export const ExecutiveDossier: React.FC<ExecutiveDossierProps> = ({
                         className="flex items-start gap-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400"
                       >
                         <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                        <span>{h}</span>
+                        <span>{renderTextWithLinks(h)}</span>
                       </li>
                     ))}
                   </ul>

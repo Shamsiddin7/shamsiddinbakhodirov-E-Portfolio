@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, ExternalLink, ShieldCheck, X, ZoomIn } from 'lucide-react'
 import { CaseStudy, ProofMedia } from '../data/profile'
+import { renderTextWithLinks } from '../utils/linkify'
 
 interface CaseStudyModalProps {
   study: CaseStudy | null
@@ -98,7 +99,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                   Context
                 </h4>
-                <p className="mt-1.5">{study.context}</p>
+                <p className="mt-1.5">{renderTextWithLinks(study.context)}</p>
               </div>
 
               <div>
@@ -109,7 +110,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   {study.execution.map((point) => (
                     <li key={point} className="flex items-start gap-2">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
-                      <span>{point}</span>
+                      <span>{renderTextWithLinks(point)}</span>
                     </li>
                   ))}
                 </ul>
@@ -123,7 +124,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   {study.impact.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                      <span>{item}</span>
+                      <span>{renderTextWithLinks(item)}</span>
                     </li>
                   ))}
                 </ul>
