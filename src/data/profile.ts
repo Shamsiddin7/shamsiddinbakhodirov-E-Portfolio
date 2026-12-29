@@ -648,7 +648,7 @@ export const DOSSIER_ITEMS: DossierItem[] = [
       },
       {
         src: './proof/renessans-group-6.jpg',
-        caption: 'Group 9 Aerial Formation ("9") — Renessans Academic Camp',
+        caption: 'Group 4 Aerial Formation ("4") — Renessans Academic Camp',
         group: 'gallery',
       },
       {
