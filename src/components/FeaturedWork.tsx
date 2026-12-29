@@ -252,7 +252,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
 
       {/* Early Interest Prototypes & Front-End Archive */}
       <div className="mt-8">
-        <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
           <div>
             <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
               <Code2 className="h-4 w-4 text-sky-500" />
