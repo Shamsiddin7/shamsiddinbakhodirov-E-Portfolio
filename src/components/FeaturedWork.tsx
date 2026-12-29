@@ -98,11 +98,11 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.4, delay: idx * 0.06 }}
-            className="lg:col-span-6"
+            className="min-w-0 lg:col-span-6"
           >
             <SpotlightCard className="h-full p-6 sm:p-7">
-              <div className="flex h-full flex-col justify-between gap-5">
-                <div>
+              <div className="flex h-full min-w-0 flex-col justify-between gap-5">
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${ACCENT_MAP[cs.accent]}`}
@@ -123,8 +123,8 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
                     </span>
                   </div>
 
-                  <div className="mt-4 grid gap-4">
-                    <div>
+                  <div className="mt-4 flex min-w-0 flex-col gap-4">
+                    <div className="min-w-0">
                       <h3 className="text-xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-2xl">
                         {cs.title}
                       </h3>
@@ -140,7 +140,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
                       {cs.metrics.map((m) => (
                         <div
                           key={m.label}
-                          className="rounded-xl border border-paper-200 bg-paper-50/90 p-3 dark:border-obsidian-700/80 dark:bg-obsidian-800/60"
+                          className="min-w-0 rounded-xl border border-paper-200 bg-paper-50/90 p-3 dark:border-obsidian-700/80 dark:bg-obsidian-800/60"
                         >
                           <div className="text-sm font-bold text-neutral-950 dark:text-white sm:text-base">
                             {m.value}
@@ -157,7 +157,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenProof(cs.proof!, cs.title, 0)}
-                        className="group/proof flex items-center gap-3 rounded-xl border border-paper-200 bg-paper-50/70 p-2 text-left transition-colors hover:border-neutral-400 dark:border-obsidian-700/80 dark:bg-obsidian-800/40 dark:hover:border-neutral-500"
+                        className="group/proof flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-paper-200 bg-paper-50/70 p-2 text-left transition-colors hover:border-neutral-400 dark:border-obsidian-700/80 dark:bg-obsidian-800/40 dark:hover:border-neutral-500"
                       >
                         <div className="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg border border-paper-300 bg-white dark:border-obsidian-700 dark:bg-obsidian-950">
                           <img
@@ -169,8 +169,8 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
-                            <ImageIcon className="h-3.5 w-3.5 text-emerald-500" />
-                            <span>
+                            <ImageIcon className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                            <span className="truncate">
                               {cs.proof.length > 1
                                 ? `Inspect ${cs.proof.length} Verified Documents`
                                 : 'Inspect Verified Document & Photos'}
@@ -183,9 +183,9 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({
                         <ArrowUpRight className="mr-1 h-4 w-4 shrink-0 text-neutral-400 transition-transform group-hover/proof:translate-x-0.5 group-hover/proof:-translate-y-0.5 group-hover/proof:text-sky-500" />
                       </button>
                     ) : cs.verificationNote ? (
-                      <div className="flex items-center gap-2.5 rounded-xl border border-paper-200 bg-paper-50/70 px-3 py-2.5 text-xs text-neutral-600 dark:border-obsidian-700/80 dark:bg-obsidian-800/40 dark:text-neutral-300">
+                      <div className="flex w-full min-w-0 items-center gap-2.5 rounded-xl border border-paper-200 bg-paper-50/70 px-3 py-2.5 text-xs text-neutral-600 dark:border-obsidian-700/80 dark:bg-obsidian-800/40 dark:text-neutral-300">
                         <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500" />
-                        <span>{cs.verificationNote}</span>
+                        <span className="min-w-0">{cs.verificationNote}</span>
                       </div>
                     ) : null}
                   </div>

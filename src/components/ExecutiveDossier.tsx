@@ -158,7 +158,7 @@ export const ExecutiveDossier: React.FC<ExecutiveDossierProps> = ({
                           key={doc.src}
                           type="button"
                           onClick={() => onOpenProof(item.proof!, item.title, idx)}
-                          className="group/doc relative flex items-center gap-3 overflow-hidden rounded-xl border border-paper-200 bg-paper-50/80 p-2 text-left transition-all hover:border-sky-500/50 dark:border-obsidian-700/80 dark:bg-obsidian-800/45 dark:hover:border-sky-400/50"
+                          className="group/doc relative flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-paper-200 bg-paper-50/80 p-2 text-left transition-all hover:border-sky-500/50 dark:border-obsidian-700/80 dark:bg-obsidian-800/45 dark:hover:border-sky-400/50"
                         >
                           <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border border-paper-300 bg-white dark:border-obsidian-700 dark:bg-obsidian-950">
                             <img
